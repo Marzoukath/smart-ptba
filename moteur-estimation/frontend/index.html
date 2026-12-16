@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estimation Budgétaire PTBA 2026</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">📊 PTBA 2026</h1>
+            <nav class="nav">
+                <a href="#" class="nav-link active" data-page="activites">Activités</a>
+                <a href="#" class="nav-link" data-page="nouvelle">Nouvelle estimation</a>
+                <a href="#" class="nav-link" data-page="rpr">Répertoire RPR</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Page: Liste des activités -->
+            <div id="page-activites" class="page active">
+                <div class="page-header">
+                    <h2>Activités budgétaires</h2>
+                    <button class="btn btn-primary" onclick="showPage('nouvelle')">
+                        + Nouvelle activité
+                    </button>
+                </div>
+
+                <!-- Filtres -->
+                <div class="filters">
+                    <input type="text" id="search-input" class="input" placeholder="Rechercher une activité...">
+                    <select id="famille-filter" class="select">
+                        <option value="">Toutes les familles</option>
+                        <option value="Formation / Atelier">Formation / Atelier</option>
+                        <option value="Prestation intellectuelle">Prestation intellectuelle</option>
+                        <option value="Recrutement / Stagiaires">Recrutement / Stagiaires</option>
+                        <option value="Acquisition équipements">Acquisition équipements</option>
+                        <option value="Fonctionnement récurrent">Fonctionnement récurrent</option>
+                        <option value="Mission / Déplacement">Mission / Déplacement</option>
+                    </select>
+                    <select id="statut-filter" class="select">
+                        <option value="">Tous les statuts</option>
+                        <option value="brouillon">Brouillon</option>
+                        <option value="en_cours">En cours</option>
+                        <option value="valide">Validé</option>
+                        <option value="soumis">Soumis</option>
+                    </select>
+                </div>
+
+                <!-- Liste des activités -->
+                <div id="activites-list" class="activites-list">
+                    <div class="loading">Chargement...</div>
+                </div>
+            </div>
+
+            <!-- Page: Nouvelle estimation -->
+            <div id="page-nouvelle" class="page">
+                <div class="page-header">
+                    <h2>Nouvelle estimation budgétaire</h2>
+                </div>
+
+                <div class="card">
+                    <h3>Description de l'activité</h3>
+                    <form id="form-estimation">
+                        <div class="form-group">
+                            <label for="nom-activite">Nom de l'activité *</label>
+                            <input type="text" id="nom-activite" class="input" required 
+                                   placeholder="Ex: Formation continue en Intelligence Artificielle">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description-activite">Description détaillée *</label>
+                            <textarea id="description-activite" class="textarea" rows="4" required
+                                      placeholder="Ex: Organiser une formation de 10 jours pour 15 professionnels avec 3 experts dont 1 étranger"></textarea>
+                        </div>
+
+                        <button type="button" class="btn btn-secondary" onclick="extraireParametres()">
+                            🤖 Extraire les paramètres automatiquement
+                        </button>
+
+                        <div id="parametres-section" class="parametres-section" style="display: none;">
+                            <h4>Paramètres détectés</h4>
+                            <div id="parametres-container"></div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="showPage('activites')">
+                                Annuler
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                Générer l'estimation
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Résultat estimation -->
+                <div id="resultat-estimation" class="card" style="display: none;">
+                    <h3>Estimation budgétaire</h3>
+                    <div id="estimation-content"></div>
+                </div>
+            </div>
+
+            <!-- Page: Répertoire RPR -->
+            <div id="page-rpr" class="page">
+                <div class="page-header">
+                    <h2>Répertoire des Prix de Référence</h2>
+                </div>
+
+                <div class="card">
+                    <div class="form-group">
+                        <label for="rpr-search">Rechercher dans le RPR</label>
+                        <input type="text" id="rpr-search" class="input" 
+                               placeholder="Ex: ordinateur portable, salle de conférence...">
+                    </div>
+                    <button class="btn btn-primary" onclick="rechercherRPR()">
+                        🔍 Rechercher
+                    </button>
+                </div>
+
+                <div id="rpr-results" class="rpr-results"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>Moteur d'Estimation Budgétaire PTBA 2026 - Version 2.0</p>
+        </div>
+    </footer>
+
+    <!-- Modal détail activité -->
+    <div id="modal-activite" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

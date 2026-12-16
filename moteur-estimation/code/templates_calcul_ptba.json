@@ -1,0 +1,540 @@
+{
+  "version": "1.0",
+  "source": "Analyse des activités types",
+  "note": "Les prix RPR sont à rechercher dans le Répertoire des Prix de Référence du Bénin.& Les prix institutionnels sont des taux fixes définis.",
+  "templates": [
+    {
+      "famille": "Formation / Atelier",
+      "description": "Toute session de formation, atelier, école d'été, formation continue ou programme académique impliquant des participants et des encadrants.",
+      "parametres_requis": [
+        "nombre_participants",
+        "nombre_jours",
+        "nombre_experts_encadrants",
+        "experts_etrangers",
+        "lieu_formation"
+      ],
+      "composants": [
+        {
+          "nom": "Location salle",
+          "recherche_rpr": "location salle conférence / salle formation",
+          "quantite_formule": "nombre_jours",
+          "unite": "jours",
+          "source": "RPR",
+          "obligatoire": true,
+          "notes": "Non applicable si la formation se tient dans les locaux propres de l'institution."
+        },
+        {
+          "nom": "Pause-café participants",
+          "recherche_rpr": "pause café restauration participants",
+          "quantite_formule": "nombre_participants * nombre_jours * 2",
+          "unite": "pauses",
+          "source": "RPR",
+          "obligatoire": true
+        },
+        {
+          "nom": "Déjeuner participants",
+          "recherche_rpr": "repas déjeuner participants formation",
+          "quantite_formule": "nombre_participants * nombre_jours",
+          "unite": "repas",
+          "source": "RPR",
+          "obligatoire": false,
+          "notes": "Inclure si la formation dure plus d'une demi-journée."
+        },
+        {
+          "nom": "Perdiem participants (missions intérieures)",
+          "prix_fixe": 70000,
+          "devise": "FCFA/personne/jour",
+          "quantite_formule": "nombre_participants * nombre_jours",
+          "unite": "personnes×jours",
+          "source": "Taux institutionnel",
+          "obligatoire": false,
+          "notes": "Applicable si les participants viennent de l'extérieur de la ville."
+        },
+        {
+          "nom": "Perdiem experts encadrants béninois",
+          "prix_fixe": 70000,
+          "devise": "FCFA/personne/jour",
+          "quantite_formule": "nombre_experts_locaux * nombre_jours",
+          "unite": "personnes×jours",
+          "source": "Taux institutionnel",
+          "obligatoire": true
+        },
+        {
+          "nom": "Billets avion experts étrangers (aller-retour)",
+          "source": "Devis requis",
+          "hors_rpr": true,
+          "quantite_formule": "nombre_experts_etrangers",
+          "unite": "billets AR",
+          "obligatoire": false,
+          "notes": "Conditionnel : uniquement si experts_etrangers = true. Obtenir devis selon destination."
+        },
+        {
+          "nom": "Hébergement experts étrangers",
+          "recherche_rpr": "hébergement hôtel Cotonou nuit",
+          "quantite_formule": "nombre_experts_etrangers * nombre_jours",
+          "unite": "nuits",
+          "source": "RPR",
+          "obligatoire": false,
+          "notes": "Conditionnel : uniquement si experts_etrangers = true."
+        },
+        {
+          "nom": "Petits matériels et consommables (TP)",
+          "recherche_rpr": "petits matériels consommables travaux pratiques",
+          "quantite_formule": "forfait",
+          "unite": "forfait",
+          "source": "RPR / Devis",
+          "obligatoire": false,
+          "notes": "Inclure si la formation comporte des travaux pratiques."
+        },
+        {
+          "nom": "Mobilité participants pendant la formation",
+          "recherche_rpr": "transport mobilité participants",
+          "quantite_formule": "nombre_participants * nombre_jours",
+          "unite": "personnes×jours",
+          "source": "RPR",
+          "obligatoire": false
+        },
+        {
+          "nom": "Conception et impression supports pédagogiques",
+          "recherche_rpr": "reprographie impression supports",
+          "quantite_formule": "nombre_participants",
+          "unite": "lots",
+          "source": "RPR",
+          "obligatoire": false
+        },
+        {
+          "nom": "Hébergement experts encadrants",
+          "recherche_rpr": "hotel hebergement nuitee chambre standing",
+          "quantite_formule": "nombre_experts_encadrants * nombre_jours if experts_etrangers else 0",
+          "notes": "Si formation multi-jours avec experts non-résidents"
+        }
+      ],
+      "formule_budget_engagement": "Σ(quantite_i * prix_unitaire_i) pour tous composants retenus",
+      "exemples_ptba": [
+        "1.4.4.1 — Summer School matériaux innovants (2 semaines, 60 participants)",
+        "1.4.4.2 — Formation techniques rayonnement X (3 axes, 60 participants)",
+        "1.4.4.3 — Formation continue IA (15 professionnels)",
+        "1.4.4.4 — Small Satellite Summer School"
+      ]
+    },
+    {
+      "famille": "Prestation intellectuelle",
+      "description": "Mission confiée à un consultant ou cabinet externe pour produire une étude, un document stratégique, un plan d'affaires, un rapport d'évaluation, ou assurer un accompagnement technique.",
+      "parametres_requis": [
+        "niveau_consultant",
+        "duree_mission_jours",
+        "type_consultant",
+        "inclure_frais_passation_marches"
+      ],
+      "composants": [
+        {
+          "nom": "Rémunération consultant — niveau Bac+3/4, 1-10 ans exp.",
+          "prix_fixe_minimum": null,
+          "devise": "FCFA/jour",
+          "recherche_rpr": "consultant national bac+3/4 expérience 1-10 ans",
+          "quantite_formule": "duree_mission_jours",
+          "unite": "jours ouvrables",
+          "source": "Répertoire national des prix de référence 2024",
+          "obligatoire": false,
+          "notes": "Profil : évaluations, études terrain, théorie du changement. Ex : 2.9.2.1, 2.9.6.1"
+        },
+        {
+          "nom": "Rémunération consultant — niveau Bac+5/6, 5+ ans exp.",
+          "prix_fixe_minimum": null,
+          "devise": "FCFA/jour",
+          "recherche_rpr": "consultant international bac+5/6 expérience 5 ans",
+          "quantite_formule": "duree_mission_jours",
+          "unite": "jours ouvrables",
+          "source": "Répertoire national des prix de référence 2024",
+          "obligatoire": false,
+          "notes": "Profil : stratégie, ingénierie pédagogique, plan d'affaires. Ex : 2.1.2.1, 4.1.1.1, 4.1.2.1"
+        },
+        {
+          "nom": "Frais de passation de marchés (arrondi)",
+          "prix_fixe": null,
+          "devise": "FCFA — montant forfaitaire",
+          "quantite_formule": "inclus dans arrondi du budget total",
+          "unite": "forfait",
+          "source": "Pratique institutionnelle PTBA",
+          "obligatoire": true,
+          "notes": "Conventionnellement, le budget total est arrondi à la hausse pour couvrir les frais de passation. Ex : budget calculé = X → budget déclaré = X arrondi."
+        },
+        {
+          "nom": "Billets avion consultant (si international)",
+          "source": "Devis requis",
+          "hors_rpr": true,
+          "quantite_formule": "1 AR si consultant_international = true",
+          "unite": "billet AR",
+          "obligatoire": false
+        },
+        {
+          "nom": "Hébergement consultant (si déplacement)",
+          "recherche_rpr": "hébergement hôtel Cotonou",
+          "quantite_formule": "duree_sejour_jours",
+          "unite": "nuits",
+          "source": "RPR",
+          "obligatoire": false
+        }
+      ],
+      "formule_budget_engagement": "duree_mission_jours × taux_journalier + frais_passation",
+      "exemples_ptba": [
+        "2.1.2.1 — Expert stratégie R&I (10 jours, Bac+5/6)",
+        "2.9.2.1 — Consultant théorie du changement (30 jours, Bac+3/4)",
+        "2.9.6.1 — Consultant évaluation Te (60 jours, Bac+3/4)",
+        "4.1.1.1 — Consultant analyse de marché (40 jours, Bac+5/6)",
+        "4.2.2.1 — Consultant stratégie levée de fonds (30 jours, Bac+5/6)"
+      ]
+    },
+    {
+      "famille": "Recrutement / Stagiaires",
+      "description": "Recrutement de personnel permanent, d'enseignants vacataires, de responsables pédagogiques ou de stagiaires professionnels. Le budget couvre les honoraires/salaires, pas les frais de processus.",
+      "parametres_requis": [
+        "type_personnel",
+        "nombre_personnes",
+        "duree_contrat_mois",
+        "nationalite",
+        "niveau_diplome"
+      ],
+      "composants": [
+        {
+          "nom": "Honoraires enseignants vacataires (taux horaire)",
+          "prix_fixe": null,
+          "devise": "FCFA/heure",
+          "recherche_rpr": "taux horaire enseignant vacataire",
+          "quantite_formule": "nombre_heures_cours * nombre_vacataires",
+          "unite": "heures",
+          "source": "Répertoire des prix 2024",
+          "obligatoire": false,
+          "notes": "Ex : 1.1.5.2 — environ 12 vacataires pour 500h. Se référer au RPR 2024."
+        },
+        {
+          "nom": "Billets avion vacataires internationaux (aller-retour)",
+          "source": "Devis requis",
+          "hors_rpr": true,
+          "quantite_formule": "nombre_vacataires_etrangers",
+          "unite": "billets AR",
+          "obligatoire": false,
+          "notes": "Conditionnel : uniquement pour enseignants hors Bénin."
+        },
+        {
+          "nom": "Hébergement vacataires internationaux",
+          "recherche_rpr": "hébergement hôtel Cotonou nuit",
+          "quantite_formule": "nombre_vacataires_etrangers * duree_sejour_jours",
+          "unite": "nuits",
+          "source": "RPR",
+          "obligatoire": false
+        },
+        {
+          "nom": "Gratification mensuelle stagiaire",
+          "prix_fixe": null,
+          "devise": "FCFA/mois",
+          "recherche_rpr": "grille salariale stagiaire",
+          "quantite_formule": "nombre_stagiaires * duree_stage_mois",
+          "unite": "mois×stagiaires",
+          "source": "Grille salariale Z / Taux institutionnel",
+          "obligatoire": false,
+          "notes": "Ex : 6.6.5.9 — ~150 000 FCFA/mois, 6 mois max. 2.4.1.1 — stagiaires Master."
+        },
+        {
+          "nom": "Frais de campagne de recrutement",
+          "recherche_rpr": "publication offre emploi presse",
+          "quantite_formule": "forfait selon nombre postes",
+          "unite": "forfait",
+          "source": "RPR",
+          "obligatoire": false,
+          "notes": "Inclure uniquement si le processus de recrutement nécessite des publications."
+        },
+        {
+          "nom": "Frais de convention de stage",
+          "quantite_formule": "nombre_stagiaires",
+          "unite": "conventions",
+          "source": "Frais administratifs internes",
+          "obligatoire": false
+        }
+      ],
+      "formule_budget_engagement": "Σ(honoraires_vacataires) + Σ(gratifications_stagiaires) + frais_deplacement_etrangers",
+      "exemples_ptba": [
+        "1.1.4.1 — Recrutement 8 enseignants permanents (via cabinet X)",
+        "1.1.5.2 — Honoraires vacataires 12 enseignants, 500h",
+        "2.4.1.1 — 2 stagiaires Master, 6 mois, surveillance polluants",
+        "2.5.1.1 — 4 stagiaires Master, 6 mois, articles-revues",
+        "6.6.5.9 — ~10 stagiaires administratifs, 6 mois"
+      ]
+    },
+    {
+      "famille": "Acquisition équipements",
+      "description": "Achat de matériel scientifique, informatique, didactique, mobilier, véhicules, logiciels, licences ou tout bien d'équipement durable.",
+      "parametres_requis": [
+        "type_equipement",
+        "quantite",
+        "necessite_installation",
+        "necessite_formation_utilisateurs"
+      ],
+      "composants": [
+        {
+          "nom": "Prix d'achat équipement principal",
+          "source": "Devis fabricant / RPR 2024 / Facture proforma",
+          "quantite_formule": "quantite",
+          "unite": "unités",
+          "obligatoire": true,
+          "notes": "Base : factures proforma demandées auprès des fabricants (cf. 2.2.4.1, 2.3.4.2). Pour matériel informatique : RPR 2024."
+        },
+        {
+          "nom": "Accessoires et câblages associés",
+          "recherche_rpr": "accessoires câblage installation équipement",
+          "quantite_formule": "forfait en % du prix principal (10-20%)",
+          "unite": "forfait",
+          "source": "RPR / Devis",
+          "obligatoire": false
+        },
+        {
+          "nom": "Frais d'installation et configuration",
+          "recherche_rpr": "installation équipement informatique configuration",
+          "quantite_formule": "forfait",
+          "unite": "forfait",
+          "source": "RPR",
+          "obligatoire": false,
+          "notes": "Inclure pour équipements informatiques, réseaux, serveurs."
+        },
+        {
+          "nom": "Formation des utilisateurs",
+          "recherche_rpr": "formation utilisation équipement",
+          "quantite_formule": "nombre_utilisateurs * nombre_jours_formation",
+          "unite": "personnes×jours",
+          "source": "RPR",
+          "obligatoire": false,
+          "notes": "Inclure pour équipements scientifiques complexes ou logiciels spécialisés."
+        },
+        {
+          "nom": "Transport / Dédouanement (équipements importés)",
+          "source": "Devis transitaire / Taux douaniers en vigueur",
+          "quantite_formule": "forfait selon valeur et origine",
+          "unite": "forfait",
+          "obligatoire": false,
+          "notes": "Applicable pour importations. Cf. 2.2.4.4 — transport port/aéroport → Te."
+        },
+        {
+          "nom": "Licences logicielles (si incluses)",
+          "source": "Devis éditeur / RPR",
+          "quantite_formule": "nombre_postes",
+          "unite": "licences",
+          "obligatoire": false,
+          "notes": "Ex : 2.2.4.2 — Matlab (30 postes), COMSOL (25 postes), Fluent (25 postes)."
+        }
+      ],
+      "formule_budget_engagement": "prix_achat + frais_installation + frais_transport + frais_formation_utilisateurs",
+      "exemples_ptba": [
+        "1.1.4.2 — Équipements école d'ingénieurs (via cabinet X)",
+        "1.1.4.6 — Matériels didactiques TP filières ingénieurs",
+        "2.2.4.1 — Accessoires spectromètre fluorescence X",
+        "2.2.4.2 — Modules complémentaires Matlab / COMSOL / Fluent",
+        "2.3.4.2 — Conductimètre, ATG, spectromètres UV-Visible et IR",
+        "8.5.4.2 — Serveurs et accessoires",
+        "8.7.4.1 — Équipements informatiques et multimédias"
+      ]
+    },
+    {
+      "famille": "Fonctionnement récurrent",
+      "description": "Dépenses régulières liées à la gestion courante : charges salariales, loyers, utilities, assurances, maintenance, abonnements, honoraires récurrents, publications.",
+      "parametres_requis": [
+        "type_depense",
+        "periode_mois",
+        "nombre_beneficiaires_ou_unites"
+      ],
+      "composants": [
+        {
+          "nom": "Loyer bâtiment",
+          "recherche_rpr": "loyer location bâtiment bureau",
+          "quantite_formule": "periode_mois",
+          "unite": "mois",
+          "source": "Contrat en cours / RPR",
+          "obligatoire": false,
+          "notes": "Base : frais pratiqués en 2025 pour le bâtiment actuel."
+        },
+        {
+          "nom": "Charges électricité",
+          "quantite_formule": "periode_mois",
+          "unite": "mois",
+          "source": "Consommation réelle passée",
+          "obligatoire": false
+        },
+        {
+          "nom": "Consommation eau",
+          "quantite_formule": "periode_mois",
+          "unite": "mois",
+          "source": "Consommation réelle passée",
+          "obligatoire": false
+        },
+        {
+          "nom": "Charges salariales brutes",
+          "quantite_formule": "nombre_postes * salaire_brut_moyen * 12",
+          "unite": "FCFA/an",
+          "source": "Grille salariale Z",
+          "obligatoire": false,
+          "notes": "Ex : 6.6.5.1 — 22 postes hors DG et hors enseignants permanents."
+        },
+        {
+          "nom": "Charges sociales",
+          "quantite_formule": "% charges_salariales_brutes",
+          "unite": "FCFA",
+          "source": "Droit du travail béninois",
+          "obligatoire": false
+        },
+        {
+          "nom": "Prime assurance maladie personnel",
+          "prix_fixe": null,
+          "quantite_formule": "nombre_agents * tarif_annuel_par_agent",
+          "unite": "agents",
+          "source": "Taux institutionnel — 80% employeur",
+          "obligatoire": false,
+          "notes": "Ex : 6.6.5.7 — 7 000 000 FCFA."
+        },
+        {
+          "nom": "Maintenance préventive équipements",
+          "source": "Contrat maintenance existant / Devis",
+          "quantite_formule": "selon contrat",
+          "unite": "forfait/an",
+          "obligatoire": false,
+          "notes": "Ex : 2.2.5.1 — contrat 3 ans HTDS/Panalytical. 2.2.5.2 — contrat Bruker."
+        },
+        {
+          "nom": "Abonnement internet",
+          "recherche_rpr": "abonnement internet fibre",
+          "quantite_formule": "12",
+          "unite": "mois",
+          "source": "Offre opérateur / Tarifs ADS 2025",
+          "obligatoire": false
+        },
+        {
+          "nom": "Gardiennage",
+          "recherche_rpr": "gardiennage surveillance locaux",
+          "quantite_formule": "12",
+          "unite": "mois",
+          "source": "RPR",
+          "obligatoire": false
+        },
+        {
+          "nom": "Carburant véhicules",
+          "recherche_rpr": "carburant gasoil litre",
+          "quantite_formule": "consommation_mensuelle_litres * periode_mois",
+          "unite": "litres",
+          "source": "RPR / Prix marché",
+          "obligatoire": false
+        },
+        {
+          "nom": "Publications appels d'offres / résultats (presse)",
+          "recherche_rpr": "publication avis de marché presse",
+          "quantite_formule": "nombre_marches_prevus",
+          "unite": "publications",
+          "source": "RPR",
+          "obligatoire": false,
+          "notes": "Ex : 6.6.5.8 — budget global prévu selon PPM 2026."
+        },
+        {
+          "nom": "Frais entretien locaux",
+          "recherche_rpr": "entretien nettoyage locaux",
+          "quantite_formule": "12",
+          "unite": "mois",
+          "source": "RPR / Prestations passées",
+          "obligatoire": false
+        }
+      ],
+      "formule_budget_engagement": "Σ(composants_retenus × périodicité)",
+      "exemples_ptba": [
+        "6.6.5.1 — Charges salariales 22 postes",
+        "6.6.5.2 — Charges sociales",
+        "6.6.5.7 — Assurance maladie personnel",
+        "6.6.5.8 — Publications appels d'offres",
+        "8.1.5.1 à 8.1.5.8 — Frais exploitation bâtiment Te",
+        "8.2.5.1 à 8.2.5.8 — Frais exploitation bureaux Z"
+      ]
+    },
+    {
+      "famille": "Mission / Déplacement",
+      "description": "Frais liés aux déplacements du personnel ou d'invités : billets d'avion, perdiems, hébergement, visas pour missions à l'intérieur ou à l'extérieur du Bénin.",
+      "parametres_requis": [
+        "nombre_missions",
+        "destination",
+        "duree_mission_jours",
+        "nombre_personnes_par_mission"
+      ],
+      "composants": [
+        {
+          "nom": "Billet avion aller-retour (international)",
+          "source": "Devis agence de voyage / Tarifs en vigueur",
+          "hors_rpr": true,
+          "quantite_formule": "nombre_missions_internationales * nombre_personnes",
+          "unite": "billets AR",
+          "obligatoire": false,
+          "notes": "Ex : 6.6.5.4 — ~12 missions internationales prévues en 2026."
+        },
+        {
+          "nom": "Perdiem mission internationale",
+          "prix_fixe": 140000,
+          "devise": "FCFA/personne/jour",
+          "quantite_formule": "nombre_personnes * duree_mission_jours * nombre_missions_inter",
+          "unite": "personnes×jours",
+          "source": "Taux institutionnel PTBA",
+          "obligatoire": false,
+          "notes": "Taux : 140 000 FCFA/jour/personne pour missions hors Bénin."
+        },
+        {
+          "nom": "Perdiem mission intérieure",
+          "prix_fixe": 70000,
+          "devise": "FCFA/personne/jour",
+          "quantite_formule": "nombre_personnes * duree_mission_jours * nombre_missions_inter",
+          "unite": "personnes×jours",
+          "source": "Taux institutionnel PTBA",
+          "obligatoire": false,
+          "notes": "Taux : 70 000 FCFA/jour/personne pour missions au Bénin."
+        },
+        {
+          "nom": "Hébergement (si non couvert par perdiem)",
+          "recherche_rpr": "hébergement hôtel nuit",
+          "quantite_formule": "nombre_nuits",
+          "unite": "nuits",
+          "source": "RPR",
+          "obligatoire": false
+        },
+        {
+          "nom": "Frais de visa",
+          "recherche_rpr": "visa frais consulat",
+          "quantite_formule": "nombre_personnes_missions_internationales",
+          "unite": "visas",
+          "source": "Tarifs consulats",
+          "obligatoire": false
+        },
+        {
+          "nom": "Frais d'assurance voyage",
+          "recherche_rpr": "assurance voyage internationale",
+          "quantite_formule": "nombre_personnes_missions_internationales",
+          "unite": "polices",
+          "source": "RPR",
+          "obligatoire": false
+        },
+        {
+          "nom": "Transport local (taxi/location véhicule sur place)",
+          "recherche_rpr": "location véhicule transport local mission",
+          "quantite_formule": "nombre_jours_mission",
+          "unite": "jours",
+          "source": "RPR",
+          "obligatoire": false
+        }
+      ],
+      "formule_budget_engagement": "(nb_missions_inter * nb_pers * billet_AR) + (nb_missions_inter * nb_pers * duree * perdiem_inter) + (nb_missions_local * nb_pers * duree * perdiem_local)",
+      "taux_institutionnels_reference": {
+        "perdiem_international_fcfa_jour": 140000,
+        "perdiem_interieur_fcfa_jour": 70000,
+        "duree_moyenne_mission_jours": 5,
+        "nombre_missions_international_prevues_2026": 12,
+        "nombre_missions_interieur_prevues_2026": 12
+      },
+      "exemples_ptba": [
+        "6.6.5.4 — Frais de déplacement 12 missions int. + 12 missions locales",
+        "6.6.5.5 — Perdiems missions 2026",
+        "1.2.5.2 — Mobilité personnel URCA (9 enseignants × 15 jours + 2 porteurs de projet)",
+        "3.2.2.1 — Frais conventions experts encadrants Te"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+Estimation budgétaire: 
+
+Amélioration: Ajouter NLP à la classification des activité pour la parfaire afin qu'on puisse comprendre l'activité pour mieux classifier, Ajouter NLP pour extraire certains paramètres, on sait déjà les paramètres qu'il nous faut on analyse la phrase pour voir si certains des paramètres y figurer ainsi faire un remplissage automatique par exemple lorsque quelqu'un dit organiser une formation de 30jours pour 2 personnes on ne doit pas encore lui demander combien de jours combien de personnes; 
+
+
+
+pour les composants et paramètres donner la main à la personne pour qu'il ajouter, retrancher un composant et pour ce dernier faire la recherche dans le répertoire des prix, permettre la mis en place des prix des devis nécessaires et faire le calcul total en tenant compte des devis. 
+
+Evoluer vers une API
+Utiliser les modifications faites pour parfaire notre base de Template et composants, c'est à dire quand quelqu'un supprime ou ajoute on stocke tout ça quelque part afin d'améliorer le projet
+
+Améliorer le Template, composants et paramètres au fur et à mesure
+
+
+Rechercher les devis
+
+Avec le temps reprendre base répertoire des prix
